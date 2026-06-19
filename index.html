@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07111d">
+<title>Arslan 16 — London Night Pass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#07111d;--navy:#0c1d31;--blue:#1d5b86;--red:#b8203b;--cream:#fff1d6;--gold:#d7b45f;--gold2:#f0d68c;--ink:#142231;--muted:#6b7480;--shadow:rgba(0,0,0,.34)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--cream);background:radial-gradient(circle at 18% 8%,rgba(184,32,59,.30),transparent 28%),radial-gradient(circle at 82% 20%,rgba(29,91,134,.42),transparent 30%),radial-gradient(circle at 50% 105%,rgba(215,180,95,.20),transparent 38%),linear-gradient(180deg,#07111d 0%,#0b1b2b 46%,#03070c 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle,rgba(255,255,255,.18) 0 1px,transparent 1.5px);background-size:36px 36px;opacity:.16;pointer-events:none}
+.app{position:relative;z-index:1;width:min(100%,510px);margin:0 auto;padding:14px 12px 42px}
+.topbar{position:sticky;top:8px;z-index:20;margin:0 auto 12px;width:min(100%,460px);display:flex;align-items:center;gap:10px;padding:10px;border:1px solid rgba(240,214,140,.28);border-radius:999px;background:rgba(7,17,29,.72);backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.22)}
+.sound{width:44px;height:44px;flex:0 0 auto;border:0;border-radius:50%;display:grid;place-items:center;color:var(--night);background:linear-gradient(135deg,var(--gold2),var(--gold));font-size:18px;cursor:pointer}
+.song{text-align:left;line-height:1.25;min-width:0}.song strong{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold2)}.song span{display:block;font-size:12px;color:rgba(255,241,214,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{position:relative;min-height:calc(100vh - 88px);margin-bottom:16px;padding:28px 18px;border:1px solid rgba(240,214,140,.32);border-radius:36px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.045));backdrop-filter:blur(16px);box-shadow:0 26px 72px var(--shadow);overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.card.light{color:var(--ink);background:linear-gradient(180deg,rgba(255,246,226,.96),rgba(247,234,207,.98));border-color:rgba(215,180,95,.55)}
+.card:before,.card:after{content:"";position:absolute;height:92px;left:-22%;right:-22%;z-index:0;opacity:.78;background:linear-gradient(90deg,transparent 0 8%,rgba(184,32,59,.78) 8% 18%,rgba(255,241,214,.75) 18% 25%,rgba(20,56,90,.76) 25% 42%,rgba(215,180,95,.82) 42% 49%,rgba(255,241,214,.76) 49% 55%,rgba(184,32,59,.78) 55% 68%,rgba(20,56,90,.70) 68% 86%,transparent 86% 100%);filter:drop-shadow(0 10px 18px rgba(0,0,0,.20))}
+.card:before{top:-50px;transform:rotate(-3deg)}.card:after{bottom:-54px;transform:rotate(3deg)}
+.content{position:relative;z-index:2}
+.badge{display:inline-flex;margin:0 auto 18px;padding:9px 16px;border-radius:999px;border:1px solid rgba(240,214,140,.36);color:var(--gold2);background:rgba(255,255,255,.07);font-size:11px;letter-spacing:2.7px;text-transform:uppercase;font-weight:900}
+.light .badge{color:var(--red);background:rgba(184,32,59,.06);border-color:rgba(184,32,59,.15)}
+.massive{margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(62px,20vw,112px);line-height:.88;letter-spacing:2px;text-transform:uppercase;color:var(--cream);text-shadow:0 8px 0 rgba(0,0,0,.18)}
+h2{margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(38px,11vw,62px);line-height:.95;text-transform:uppercase;letter-spacing:1px;color:var(--navy)}
+.card:not(.light) h2{color:var(--cream)}
+.script{margin:12px 0 0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(31px,9vw,48px);line-height:1.1;font-weight:700;color:var(--gold2)}.light .script{color:var(--red)}
+.age-pass{position:relative;margin:26px auto 0;width:min(100%,360px);padding:18px 16px;border-radius:26px;border:1px solid rgba(240,214,140,.38);background:linear-gradient(135deg,rgba(184,32,59,.28),rgba(20,56,90,.36)),rgba(255,255,255,.08);overflow:hidden}.age-pass:before{content:"LONDON NIGHT PASS";position:absolute;left:-18px;right:-18px;top:48%;transform:rotate(-8deg);color:rgba(255,255,255,.06);font-family:Anton,Impact,sans-serif;font-size:43px;white-space:nowrap}
+.age-number{position:relative;z-index:2;display:block;font-family:Anton,Impact,sans-serif;font-size:96px;line-height:.9;color:var(--gold2)}.age-label{position:relative;z-index:2;display:block;margin-top:6px;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:rgba(255,241,214,.80)}
+.desc{margin:24px auto 0;max-width:390px;font-size:clamp(17px,4.7vw,22px);line-height:1.55;color:rgba(255,241,214,.82)}.light .desc{color:var(--muted)}
+.primary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;max-width:368px;margin:24px auto 0;border:0;border-radius:999px;padding:16px 20px;background:linear-gradient(135deg,#f0d68c,#c99b3e);color:#07111d;text-decoration:none;font-size:15px;font-weight:900;letter-spacing:.2px;cursor:pointer;box-shadow:0 14px 34px rgba(215,180,95,.20)}.secondary{background:rgba(255,255,255,.08);color:var(--cream);border:1px solid rgba(240,214,140,.28);box-shadow:none}
+.details{width:100%;max-width:390px;margin:22px auto 0;text-align:left;border-radius:26px;overflow:hidden;border:1px solid rgba(215,180,95,.44);background:rgba(255,255,255,.50)}
+.row{display:grid;grid-template-columns:112px 1fr;gap:12px;padding:15px;border-bottom:1px solid rgba(215,180,95,.22);font-size:15px;line-height:1.45}.row:last-child{border-bottom:0}.row strong{color:var(--navy);font-weight:900}.row span{color:var(--ink);font-weight:500}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:390px;margin:26px auto 0}.count{padding:14px 4px 12px;border-radius:20px;border:1px solid rgba(215,180,95,.40);background:rgba(255,255,255,.50)}.count b{display:block;font-family:Anton,Impact,sans-serif;color:var(--navy);font-size:27px;line-height:1;letter-spacing:1px}.count span{display:block;margin-top:7px;color:var(--muted);font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-weight:900}
+.calendar{width:100%;max-width:390px;margin:30px auto 0;color:var(--navy)}.cal-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font-family:Anton,Impact,sans-serif;font-size:clamp(31px,9vw,48px);text-transform:uppercase;letter-spacing:1px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center}.weekdays{border:1px solid rgba(184,32,59,.22);border-radius:999px;padding:7px 5px;margin-bottom:10px;color:var(--red);background:rgba(184,32,59,.04);font-size:12px;font-weight:900;text-transform:uppercase}.days div{min-height:31px;line-height:31px;position:relative;font-size:16px;font-weight:800;color:var(--blue)}.days .empty{opacity:0}.days .marked{color:var(--navy)}.days .marked:after{content:"";position:absolute;inset:-4px 3px -3px;border:2px solid var(--red);border-radius:50%;transform:rotate(-14deg)}
+.fact-grid{width:100%;max-width:390px;margin:24px auto 0;display:grid;gap:10px;text-align:left}.fact{border-radius:22px;border:1px solid rgba(215,180,95,.36);background:rgba(255,255,255,.50);padding:15px}.fact b{display:block;color:var(--red);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}.fact span{display:block;color:var(--ink);font-size:15px;line-height:1.45;font-weight:500}
+.ticket{width:100%;max-width:390px;margin:24px auto 0;border-radius:28px;overflow:hidden;border:1px solid rgba(215,180,95,.46);background:linear-gradient(90deg,rgba(184,32,59,.10),transparent 24%,transparent 76%,rgba(20,56,90,.12)),rgba(255,255,255,.50)}.ticket-top{padding:16px;border-bottom:1px dashed rgba(20,56,90,.26);text-align:left}.ticket-top strong{display:block;font-family:Anton,Impact,sans-serif;font-size:34px;letter-spacing:1px;color:var(--navy);text-transform:uppercase}.ticket-top span{display:block;margin-top:4px;color:var(--muted);font-size:13px;font-weight:700}.barcode{height:64px;margin:16px;border-radius:14px;background:repeating-linear-gradient(90deg,#142231 0 3px,transparent 3px 8px,#142231 8px 10px,transparent 10px 15px,#142231 15px 21px,transparent 21px 25px),rgba(255,255,255,.55);opacity:.72}
+.mark{position:fixed;right:-42px;bottom:-46px;width:176px;height:176px;z-index:6;pointer-events:none;border-radius:50%;background:linear-gradient(135deg,var(--red),#681421);color:var(--cream);display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.28)}.mark strong{display:block;font-family:Anton,Impact,sans-serif;font-size:54px;line-height:.85}.mark span{display:block;margin-top:8px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(247,239,226,.84);font-weight:900}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}.piece{position:absolute;width:8px;height:14px;top:-20px;opacity:.95;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@media(max-width:380px){.app{padding-left:8px;padding-right:8px}.card{border-radius:28px;padding-left:16px;padding-right:16px}.row{grid-template-columns:94px 1fr;font-size:14px;padding-left:12px;padding-right:12px}.massive{font-size:clamp(54px,19vw,88px)}.mark{width:150px;height:150px}.mark strong{font-size:44px}}
+</style>
+</head>
+<body>
+<div class="confetti" id="confetti"></div>
+<div class="topbar">
+  <button class="sound" id="musicBtn" type="button" aria-label="Play music">▶</button>
+  <div class="song"><strong>Now playing</strong><span id="musicStatus">Nightcrawler Slowed - krush · tap to start</span></div>
+</div>
+
+<audio id="music" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="Nightcrawler%20Slowed%20-%20krush.mp3" type="audio/mpeg">
+  <source src="Nightcrawler%20Slowed%20-%20Krush.mp3" type="audio/mpeg">
+  <source src="nightcrawler-slowed-krush.mp3" type="audio/mpeg">
+</audio>
+
+<div class="mark"><div><strong>16</strong><span>London Pass</span></div></div>
+
+<main class="app">
+<section class="card"><div class="content">
+  <p class="badge">Private Birthday Pass</p>
+  <h1 class="massive">ARSLAN</h1>
+  <p class="script">turns sixteen</p>
+  <div class="age-pass"><span class="age-number">16</span><span class="age-label">London Night Entry</span></div>
+  <p class="desc">You are invited to Arslan’s 16th birthday evening in London. One night, one table, one very serious mission: celebrate properly.</p>
+  <button class="primary" id="openBtn" type="button">🎵 Open the Night Pass</button>
+</div></section>
+
+<section class="card light"><div class="content">
+  <p class="badge">Event Details</p><h2>Save the Date</h2>
+  <div class="details">
+    <div class="row"><strong>Date:</strong><span>30 July 2026</span></div>
+    <div class="row"><strong>Time:</strong><span>To be announced</span></div>
+    <div class="row"><strong>City:</strong><span>London</span></div>
+    <div class="row"><strong>Host:</strong><span>Arslan</span></div>
+    <div class="row"><strong>Music:</strong><span>Nightcrawler Slowed - krush</span></div>
+  </div>
+  <div class="calendar">
+    <div class="cal-head"><span>July</span><span>2026</span></div>
+    <div class="weekdays"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+    <div class="days">
+      <div class="empty">0</div><div class="empty">0</div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+      <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
+      <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div>
+      <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div>
+      <div>27</div><div>28</div><div>29</div><div class="marked">30</div><div>31</div><div class="empty">0</div><div class="empty">0</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="card light"><div class="content">
+  <p class="badge">London Facts</p><h2>About London</h2>
+  <div class="fact-grid">
+    <div class="fact"><b>The Tube</b><span>London opened the world’s first underground railway in 1863. So yes, getting lost underground is basically historic.</span></div>
+    <div class="fact"><b>Big Ben</b><span>Big Ben is actually the name of the Great Bell, not the whole tower. The tower is called Elizabeth Tower.</span></div>
+    <div class="fact"><b>Fitzrovia</b><span>Circolo Popolare is in Fitzrovia, a stylish central London area close to Soho, Oxford Street and the West End.</span></div>
+    <div class="fact"><b>The Thames</b><span>The River Thames runs through the heart of London and has shaped the city for nearly two thousand years.</span></div>
+  </div>
+</div></section>
+
+<section class="card light"><div class="content">
+  <p class="badge">Countdown</p><h2>Until the Birthday</h2>
+  <div class="countdown">
+    <div class="count"><b id="daysLeft">0</b><span>days</span></div>
+    <div class="count"><b id="hoursLeft">00</b><span>hours</span></div>
+    <div class="count"><b id="minutesLeft">00</b><span>mins</span></div>
+    <div class="count"><b id="secondsLeft">00</b><span>secs</span></div>
+  </div>
+  <p class="desc">The countdown is set to 30 July 2026. Add the exact time later and it becomes painfully precise, as clocks enjoy being.</p>
+</div></section>
+
+<section class="card light"><div class="content">
+  <p class="badge">Venue</p><h2>Circolo Popolare</h2>
+  <div class="details">
+    <div class="row"><strong>Place:</strong><span>Circolo Popolare</span></div>
+    <div class="row"><strong>Address:</strong><span>40-41 Rathbone Place, Fitzrovia, London W1T 1HX, United Kingdom</span></div>
+  </div>
+  <a class="primary" href="https://www.google.com/maps/search/?api=1&query=Circolo%20Popolare%2040-41%20Rathbone%20Place%20Fitzrovia%20London%20W1T%201HX%20United%20Kingdom" target="_blank" rel="noopener">📍 Open in Maps</a>
+</div></section>
+
+<section class="card light"><div class="content">
+  <p class="badge">Entry Ticket</p><h2>London Night Pass</h2>
+  <div class="ticket"><div class="ticket-top"><strong>Arslan 16</strong><span>30 July 2026 · Circolo Popolare · London</span></div><div class="barcode"></div></div>
+  <button class="primary" id="confettiBtn" type="button">🎉 Confirm the Vibe</button>
+</div></section>
+
+<section class="card"><div class="content">
+  <p class="badge">Final Note</p><h2>See You There</h2>
+  <p class="desc">Dress sharp. Come hungry. Bring good energy. Arslan’s 16th is not a meeting, not a lecture, and thankfully not a school assembly.</p>
+  <button class="primary secondary" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to Top</button>
+</div></section>
+</main>
+
+<script>
+const eventDate=new Date("2026-07-30T00:00:00+01:00").getTime();
+const d=document.getElementById("daysLeft"),h=document.getElementById("hoursLeft"),m=document.getElementById("minutesLeft"),s=document.getElementById("secondsLeft");
+function pad(n){return String(n).padStart(2,"0")}
+function updateCountdown(){const diff=eventDate-Date.now();if(diff<=0){d.textContent="0";h.textContent="00";m.textContent="00";s.textContent="00";return}d.textContent=Math.floor(diff/(1000*60*60*24));h.textContent=pad(Math.floor((diff/(1000*60*60))%24));m.textContent=pad(Math.floor((diff/(1000*60))%60));s.textContent=pad(Math.floor((diff/1000)%60))}
+updateCountdown();setInterval(updateCountdown,1000);
+
+const music=document.getElementById("music"),musicBtn=document.getElementById("musicBtn"),openBtn=document.getElementById("openBtn"),musicStatus=document.getElementById("musicStatus");
+async function toggleMusic(){
+  if(!music.paused){
+    music.pause();
+    musicBtn.textContent="▶";
+    musicStatus.textContent="Nightcrawler Slowed - krush · paused";
+    return;
+  }
+  try{
+    await music.play();
+    musicBtn.textContent="❚❚";
+    musicStatus.textContent="Nightcrawler Slowed - krush";
+  }catch(e){
+    musicBtn.textContent="▶";
+    musicStatus.textContent="Music file not found";
+    alert("Music file not found. Upload your song as music.mp3 next to index.html.");
+  }
+}
+musicBtn.addEventListener("click",toggleMusic);
+openBtn.addEventListener("click",async()=>{await toggleMusic();document.querySelectorAll(".card")[1].scrollIntoView({behavior:"smooth"});fireConfetti()});
+
+function fireConfetti(){const box=document.getElementById("confetti"),colors=["#d7b45f","#b8203b","#fff1d6","#1d5b86"];for(let i=0;i<42;i++){const piece=document.createElement("span");piece.className="piece";piece.style.left=Math.random()*100+"vw";piece.style.background=colors[Math.floor(Math.random()*colors.length)];piece.style.animationDuration=(1.8+Math.random()*1.8)+"s";piece.style.transform="rotate("+(Math.random()*180)+"deg)";box.appendChild(piece);setTimeout(()=>piece.remove(),3800)}}
+document.getElementById("confettiBtn").addEventListener("click",fireConfetti);
+</script>
+</body>
+</html>
